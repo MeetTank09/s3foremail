@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Email Store App</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+    }
+
+    nav {
+      background: rgba(0,0,0,0.7);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      color: white;
+    }
+
+    nav button {
+      background: transparent;
+      border: none;
+      color: white;
+      margin-left: 10px;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 350px;
+      margin: 60px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button.main {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 15px;
+    }
+
+    li {
+      background: #f1f1f1;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    li:hover {
+      background: #e0e0ff;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+
+</head>
+
+<body>
+
+<nav>
+  <h2>Email App</h2>
+  <div>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('emails')">Saved Emails</button>
+  </div>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home" class="container">
+  <h2>Save Email</h2>
+  <input type="email" id="emailInput" placeholder="Enter email">
+  <button class="main" onclick="saveEmail()">Save Email</button>
+</div>
+
+<!-- EMAIL PAGE -->
+<div id="emails" class="container hidden">
+  <h2>Saved Emails</h2>
+  <ul id="emailList"></ul>
+</div>
+
+<script>
+  function showPage(page) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("emails").classList.add("hidden");
+
+    document.getElementById(page).classList.remove("hidden");
+
+    if (page === "emails") {
+      showEmails();
+    }
+  }
+
+  function saveEmail() {
+    const input = document.getElementById("emailInput");
+    const email = input.value;
+
+    if (!email) {
+      alert("Enter email!");
+      return;
+    }
+
+    let emails = JSON.parse(localStorage.getItem("emails")) || [];
+    emails.push(email);
+    localStorage.setItem("emails", JSON.stringify(emails));
+
+    input.value = "";
+    alert("Saved!");
+  }
+
+  function showEmails() {
+    let emails = JSON.parse(localStorage.getItem("emails")) || [];
+    const list = document.getElementById("emailList");
+
+    list.innerHTML = "";
+
+    emails.forEach((email, index) => {
+      const li = document.createElement("li");
+      li.textContent = email;
+
+      // click to delete
+      li.onclick = function () {
+        emails.splice(index, 1);
+        localStorage.setItem("emails", JSON.stringify(emails));
+        showEmails();
+      };
+
+      list.appendChild(li);
+    });
+  }
+</script>
+
+</body>
+</html>
